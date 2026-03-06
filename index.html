@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KARTU v4.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00c853; 
+            --bg: #e0e7ff; 
+            --card: #ffffff;
+            --text: #0f172a;
+            --purple: #d500f9; 
+            --green: #00c851; 
+            --orange: #ff6d00; 
+            --blue: #2979ff; 
+            --red: #ff1744; 
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(135deg, #1a237e, #2979ff); 
+            padding: 22px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            border-radius: 0 0 35px 35px;
+        }
+
+        .header h1 { margin: 0; font-size: 1.8rem; font-weight: 800; letter-spacing: 2px; }
+        .header p { margin: 5px 0 0; font-size: 0.85rem; opacity: 1; font-weight: 600; color: #ccff00; }
+
+        .container { padding: 15px; max-width: 500px; margin: auto; }
+
+        .mode-container {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0 25px 0;
+            background: #cbd5e1;
+            padding: 8px;
+            border-radius: 25px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 18px;
+            background: transparent;
+            font-weight: 800;
+            color: #475569;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .mode-btn.active {
+            background: #1e293b; 
+            color: #ffffff;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+
+        .title-box {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 22px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .bg-purple { background: linear-gradient(135deg, #d500f9, #7c4dff); }
+        .bg-green { background: linear-gradient(135deg, #00c853, #b2ff59); color: #004d40; }
+        .bg-orange { background: linear-gradient(135deg, #ff6d00, #ffab40); }
+        .bg-blue { background: linear-gradient(135deg, #2979ff, #00b0ff); }
+        .bg-red { background: linear-gradient(135deg, #ff1744, #f44336); }
+
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .input-group { margin-bottom: 18px; }
+        label { display: block; font-size: 0.8rem; font-weight: 800; color: #334155; margin-bottom: 8px; text-transform: uppercase; }
+        
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            font-size: 1.1rem;
+            font-family: inherit;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .area-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+            background: #fff1f2; 
+            padding: 18px;
+            border-radius: 20px;
+            border: 2px dashed var(--red);
+        }
+
+        .area-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #881337;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 22px;
+            display: none;
+            border-left: 8px solid;
+        }
+
+        .res-label { font-size: 0.9rem; font-weight: 800; display: block; margin-bottom: 6px; }
+        .res-val { font-size: 1.8rem; font-weight: 900; display: block; }
+
+        footer { 
+            text-align: center; 
+            padding: 30px; 
+            font-size: 0.9rem; 
+            color: #1e293b; 
+            font-weight: 800; 
+            background: #cbd5e1;
+            margin-top: 20px;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>KARTU</h1>
+    <p>Kalkulator Akurat Rumus Terpadu</p>
+</div>
+
+<div class="container">
+    <div class="mode-container">
+        <button id="btnDewasa" class="mode-btn active" onclick="setMode('dewasa')">👨 DEWASA</button>
+        <button id="btnAnak" class="mode-btn" onclick="setMode('anak')">👶 ANAK</button>
+    </div>
+
+    <div class="card">
+        <div class="title-box bg-purple">🔍 Fungsi Ginjal (GFR)</div>
+        <div class="input-group">
+            <label>Kreatinin Serum (mg/dL)</label>
+            <input type="number" id="kr_gfr" step="0.01" placeholder="Misal: 1.2">
+        </div>
+        <div id="gfr_dewasa_section">
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Berat Badan (kg)</label>
+                    <input type="number" id="bb_gfr_d" class="sync-bb" placeholder="kg">
+                </div>
+                <div class="input-group">
+                    <label>Umur (Tahun)</label>
+                    <input type="number" id="usia_gfr_d" class="sync-usia" placeholder="Tahun">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Jenis Kelamin</label>
+                <select id="gen_gfr_d">
+                    <option value="1">Laki-laki</option>
+                    <option value="0.85">Perempuan (x0,85)</option>
+                </select>
+            </div>
+        </div>
+        <div id="gfr_anak_section" class="hidden">
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Tinggi Badan (cm)</label>
+                    <input type="number" id="tb_gfr_a" placeholder="cm">
+                </div>
+                <div class="input-group">
+                    <label>Kategori Usia</label>
+                    <select id="k_factor">
+                        <option value="0.33">Bayi Prematur</option>
+                        <option value="0.45">Bayi cukup bulan - 1 Tahun</option>
+                        <option value="0.55">Anak-anak (1 - 13 Tahun)</option>
+                        <option value="0.55">Remaja Perempuan (> 13 Tahun)</option>
+                        <option value="0.70">Remaja Laki-laki (> 13 Tahun)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <button class="btn-action bg-purple" onclick="hitungGFR()">HITUNG GFR</button>
+        <div id="resGFR" class="result" style="background: #faf5ff; border-color: #d500f9;">
+            <span class="res-label" style="color: #7c4dff;">HASIL ESTIMASI GFR:</span>
+            <span class="res-val" id="valGFR" style="color: #4a148c;">- ml/mnt</span>
+            <small id="formulaUsed" style="font-weight: 800; color: #d500f9; font-style: italic;"></small>
+        </div>
+    </div>
+
+    <div class="card" style="border: 2px solid var(--red);">
+        <div class="title-box bg-red">🔥 Luka Bakar (Baxter)</div>
+        <div class="input-row">
+            <div class="input-group">
+                <label>BB (kg)</label>
+                <input type="number" id="bb_burn" class="sync-bb" placeholder="kg">
+            </div>
+            <div class="input-group">
+                <label>Total Luas (%)</label>
+                <input type="number" id="prosentase_burn" readonly style="background: #fee2e2; border-color: #fca5a5; color: #b91c1c;">
+            </div>
+        </div>
+        <label>Pilih Area Terkena:</label>
+        <div class="area-selector" id="burn_areas"></div>
+        <button class="btn-action bg-red" onclick="hitungBurn()">HITUNG RESUSITASI</button>
+        <div id="resBurn" class="result" style="background: #fff1f2; border-color: #ff1744;">
+            <span class="res-label" style="color: #be123c;">TOTAL CAIRAN 24 JAM:</span>
+            <span class="res-val" id="valBurn" style="color: #9f1239;">- ml</span>
+            <div style="margin-top: 15px; padding-top: 15px; border-top: 2px dashed #fca5a5; font-size: 1rem; color: #881337; font-weight: 700;">
+                💧 8 Jam I: <span id="burn8jam">-</span> ml<br>
+                💧 16 Jam II: <span id="burn16jam">-</span> ml
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title-box bg-green">⚖️ Balance Cairan</div>
+        <div class="input-row">
+            <div class="input-group"><label>BB (kg)</label><input type="number" id="bb_bal" class="sync-bb"></div>
+            <div class="input-group"><label>Suhu (°C)</label><input type="number" id="suhu_bal" value="36.8" step="0.1"></div>
+        </div>
+        <div id="usiaFieldBal" class="input-group hidden">
+            <label>Usia (Tahun)</label>
+            <input type="number" id="usia_bal" class="sync-usia">
+        </div>
+        <div class="input-row">
+            <div class="input-group"><label>Intake (ml)</label><input type="number" id="in_bal"></div>
+            <div class="input-group"><label>Output (ml)</label><input type="number" id="out_bal"></div>
+        </div>
+        <button class="btn-action bg-green" onclick="hitungBalance()">HITUNG BALANCE</button>
+        <div id="resBalance" class="result" style="background: #f0fdf4; border-color: #00c853;">
+            <span class="res-label" style="color: #166534;">HASIL BALANCE:</span>
+            <span class="res-val" id="valBalance" style="color: #064e3b;">- ml</span>
+            <small id="valIWL" style="color: #15803d; font-weight: 800;"></small>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title-box bg-orange">💉 Syringe Pump</div>
+        <div class="input-group">
+            <label>Pilih Obat</label>
+            <select id="obat_sp" onchange="toggleBBInput()">
+                <option value="80">Norepinefrin (4mg/50cc)</option>
+                <option value="4000">Dopamin (200mg/50cc)</option>
+                <option value="5000">Dobutamin (250mg/50cc)</option>
+                <option value="200_ntg">NTG (10mg/50cc)</option>
+                <option value="1000_ntg">NTG (50mg/50cc)</option>
+                <option value="200_nic">Nicardipine (10mg/50cc)</option>
+            </select>
+        </div>
+        <div class="input-row">
+            <div class="input-group"><label>Dosis (mcg)</label><input type="number" id="dosis_sp" step="0.01"></div>
+            <div class="input-group" id="container_bb_sp"><label>BB (kg)</label><input type="number" id="bb_sp" class="sync-bb"></div>
+        </div>
+        <button class="btn-action bg-orange" onclick="hitungSyringe()">HITUNG KECEPATAN</button>
+        <div id="resSP" class="result" style="background: #fff7ed; border-color: #ff6d00;"><span class="res-val" id="valSP" style="color: #9a3412;">- cc/jam</span></div>
+    </div>
+
+    <div class="card">
+        <div class="title-box bg-blue">💧 Infus & Cairan</div>
+        <div class="input-row">
+            <div class="input-group"><label>Volume (ml)</label><input type="number" id="vol_inf"></div>
+            <div class="input-group"><label>Waktu (Jam)</label><input type="number" id="jam_inf"></div>
+        </div>
+        <div class="input-group">
+            <label>Faktor Tetes</label>
+            <select id="faktor_inf"><option value="20">Makro (20)</option><option value="60">Mikro (60)</option></select>
+        </div>
+        <button class="btn-action bg-blue" onclick="hitungInfus()">HITUNG TPM</button>
+        <div id="resInfus" class="result" style="background: #eff6ff; border-color: #2979ff;"><span class="res-val" id="valInfus" style="color: #1e3a8a;">- TPM</span></div>
+    </div>
+
+    <footer>By. Haris Usman @ 2026 I Safety & Accurate</footer>
+</div>
+
+<script>
+    let mode = 'dewasa';
+
+    const dataArea = {
+        dewasa: [
+            { n: "Kepala/Leher", v: 9 }, { n: "Lengan Kanan", v: 9 }, { n: "Lengan Kiri", v: 9 },
+            { n: "Badan Depan", v: 18 }, { n: "Badan Blkg", v: 18 },
+            { n: "Kaki Kanan", v: 18 }, { n: "Kaki Kiri", v: 18 }, { n: "Kemaluan", v: 1 }
+        ],
+        anak: [
+            { n: "Kepala/Leher", v: 18 }, { n: "Badan Depan", v: 18 }, { n: "Badan Blkg", v: 18 },
+            { n: "Lengan Kanan", v: 9 }, { n: "Lengan Kiri", v: 9 },
+            { n: "Kaki Kanan", v: 14 }, { n: "Kaki Kiri", v: 14 }, { n: "Genital", v: 1 }
+        ]
+    };
+
+    function renderAreas() {
+        const container = document.getElementById('burn_areas');
+        container.innerHTML = '';
+        dataArea[mode].forEach((item) => {
+            const div = document.createElement('div');
+            div.className = 'area-item';
+            div.innerHTML = `<input type="checkbox" class="burn-chk" value="${item.v}" onchange="updateTBSA()" style="width:20px; height:20px;"> <span>${item.n} (${item.v}%)</span>`;
+            container.appendChild(div);
+        });
+        updateTBSA();
+    }
+
+    function updateTBSA() {
+        const chks = document.querySelectorAll('.burn-chk');
+        let total = 0;
+        const usia = parseFloat(document.getElementById('usia_bal').value) || 0;
+        chks.forEach(c => {
+            if(c.checked) {
+                let val = parseFloat(c.value);
+                if(mode === 'anak' && usia > 10 && val === 14) val = 18;
+                total += val;
+            }
+        });
+        document.getElementById('prosentase_burn').value = total;
+    }
+
+    function setMode(m) {
+        mode = m;
+        document.getElementById('btnDewasa').classList.toggle('active', m === 'dewasa');
+        document.getElementById('btnAnak').classList.toggle('active', m === 'anak');
+        document.getElementById('gfr_dewasa_section').classList.toggle('hidden', m === 'anak');
+        document.getElementById('gfr_anak_section').classList.toggle('hidden', m === 'dewasa');
+        document.getElementById('usiaFieldBal').classList.toggle('hidden', m === 'dewasa');
+        document.getElementById('faktor_inf').value = (m === 'dewasa') ? "20" : "60";
+        renderAreas();
+    }
+
+    function hitungBurn() {
+        const bb = parseFloat(document.getElementById('bb_burn').value);
+        const luas = parseFloat(document.getElementById('prosentase_burn').value);
+        if (!bb || luas <= 0) return alert("Lengkapi BB dan pilih area luka!");
+        let total = 4 * bb * luas;
+        document.getElementById('resBurn').style.display = 'block';
+        document.getElementById('valBurn').innerText = total.toLocaleString() + " ml";
+        document.getElementById('burn8jam').innerText = (total / 2).toLocaleString();
+        document.getElementById('burn16jam').innerText = (total / 2).toLocaleString();
+        document.getElementById('resBurn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function hitungGFR() {
+        const kr = parseFloat(document.getElementById('kr_gfr').value);
+        if (!kr || kr <= 0) return alert("Masukkan nilai Kreatinin!");
+        let gfr = 0, formula = "";
+        if (mode === 'dewasa') {
+            const bb = parseFloat(document.getElementById('bb_gfr_d').value), usia = parseFloat(document.getElementById('usia_gfr_d').value), gender = parseFloat(document.getElementById('gen_gfr_d').value);
+            if (!bb || !usia) return alert("Lengkapi data!");
+            gfr = ((140 - usia) * bb * gender) / (72 * kr);
+            formula = "Cockcroft-Gault";
+        } else {
+            const tb = parseFloat(document.getElementById('tb_gfr_a').value), k = parseFloat(document.getElementById('k_factor').value);
+            if (!tb) return alert("Isi Tinggi Badan!");
+            gfr = (k * tb) / kr;
+            formula = `Schwartz (k=${k})`;
+        }
+        document.getElementById('resGFR').style.display = 'block';
+        document.getElementById('valGFR').innerText = gfr.toFixed(2) + " ml/mnt";
+        document.getElementById('formulaUsed').innerText = "Formula: " + formula;
+    }
+
+    function hitungBalance() {
+        const bb = parseFloat(document.getElementById('bb_bal').value), intake = parseFloat(document.getElementById('in_bal').value) || 0, output = parseFloat(document.getElementById('out_bal').value) || 0, suhu = parseFloat(document.getElementById('suhu_bal').value) || 36.8, usia = parseFloat(document.getElementById('usia_bal').value) || 0;
+        if (!bb) return alert("Isi BB!");
+        let iwl = (mode === 'dewasa') ? (15 * bb) : ((30 - usia) * bb);
+        if (suhu > 36.8) iwl += (200 * (suhu - 36.8));
+        const balance = intake - (output + iwl);
+        document.getElementById('resBalance').style.display = 'block';
+        document.getElementById('valBalance').innerText = balance.toFixed(0) + " ml";
+        document.getElementById('valIWL').innerText = `IWL: ${iwl.toFixed(0)} ml/hari`;
+    }
+
+    function toggleBBInput() {
+        const isNTG = document.getElementById('obat_sp').value.includes('ntg');
+        document.getElementById('container_bb_sp').style.opacity = isNTG ? "0.3" : "1";
+        document.getElementById('bb_sp').disabled = isNTG;
+    }
+
+    function hitungSyringe() {
+        const sel = document.getElementById('obat_sp').value, dosis = parseFloat(document.getElementById('dosis_sp').value), bb = parseFloat(document.getElementById('bb_sp').value) || 0;
+        if(!dosis) return;
+        let kec = sel.includes('ntg') ? ((dosis * 60) / (sel === "200_ntg" ? 200 : 1000)) : ((dosis * bb * 60) / parseFloat(sel.split('_')[0]));
+        document.getElementById('resSP').style.display = 'block';
+        document.getElementById('valSP').innerText = kec.toFixed(2) + " cc/jam";
+    }
+
+    function hitungInfus() {
+        const v = parseFloat(document.getElementById('vol_inf').value), j = parseFloat(document.getElementById('jam_inf').value), f = parseFloat(document.getElementById('faktor_inf').value);
+        if(!v || !j) return;
+        document.getElementById('resInfus').style.display = 'block';
+        document.getElementById('valInfus').innerText = Math.round((v * f) / (j * 60)) + " TPM";
+    }
+
+    document.querySelectorAll('.sync-bb').forEach(i => i.addEventListener('input', e => {
+        document.querySelectorAll('.sync-bb').forEach(el => el.value = e.target.value);
+    }));
+    document.querySelectorAll('.sync-usia').forEach(i => i.addEventListener('input', e => {
+        document.querySelectorAll('.sync-usia').forEach(el => el.value = e.target.value);
+        updateTBSA();
+    }));
+
+    renderAreas();
+</script>
+</body>
+</html>
